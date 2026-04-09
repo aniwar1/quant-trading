@@ -1,0 +1,37 @@
+# Tushare API配置
+
+# API Token（需要用户自行申请）
+api_token: "your_tushare_token_here"
+
+# 数据接口配置
+api:
+  # 基础信息
+  stock_basic: true
+  # 交易日历
+  trade_cal: true
+  # 日线行情
+  daily: true
+  # 涨停板数据
+  limit_list: true
+  # 财务数据
+  fina_indicator: true
+  # 新闻公告
+  announcements: true
+
+# 数据存储配置
+storage:
+  # 本地缓存路径
+  cache_path: "data/raw"
+  # 数据库路径
+  db_path: "data/processed/trading.db"
+  # CSV缓存
+  csv_cache: true
+
+# 请求配置
+request:
+  # 超时时间（秒）
+  timeout: 30
+  # 重试次数
+  retry: 3
+  # 请求间隔（秒）
+  interval: 0.5

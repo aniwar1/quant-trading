@@ -1,0 +1,109 @@
+# A股2连板+竞价高开策略配置参数
+
+# 市场情绪评估参数
+market_sentiment:
+  # 市场情绪良好阈值 [0,1]
+  good_threshold: 0.7
+  # 指数趋势权重
+  index_trend_weight: 0.3
+  # MACD指标权重
+  macd_weight: 0.3
+  # 涨跌停家数比权重
+  limit_ratio_weight: 0.4
+  # 成交额放大权重
+  volume_weight: 0.2
+  # 技术指标评估天数
+  technical_days: 5
+
+# 个股权重参数
+stock_criteria:
+  # 连续涨停天数要求
+  consecutive_limit_ups: 2
+  # 市值范围（亿元）
+  market_cap_min: 10
+  market_cap_max: 500
+  # 前一日封板强度要求
+  previous_day:
+    # 封单金额占比阈值
+    seal_amount_ratio_threshold: 0.20
+    # 换手率阈值
+    turnover_ratio_threshold: 0.10
+    # 炸板次数上限
+    max_bomb_count: 2
+
+# 竞价高开参数
+call_auction:
+  # 烂板高开阈值
+  bad_board_threshold: 0.02
+  # 好板高开阈值
+  good_board_threshold: 0.04
+  # 集合竞价尾价比较阈值
+  call_price_threshold: 0.01
+
+# 题材热度参数
+sector_hotness:
+  # 热点持续天数
+  hot_duration_days: 3
+  # 板块内股票数量阈值
+  min_stocks_in_sector: 5
+  # 板块平均涨幅阈值
+  sector_avg_gain_threshold: 0.05
+  # 板块资金流入阈值
+  sector_fund_flow_threshold: 100000000  # 1亿
+
+# 卖出条件参数
+exit_conditions:
+  # 次日10:30卖出时间点
+  next_day_sell_time: "10:30:00"
+  # 止损比例（买入价的-2%）
+  stop_loss_ratio: -0.02
+  # 9%条件单止盈比例
+  profit_taking_ratio: 0.09
+  # 连续涨停天数阈值（启用9%条件单）
+  consecutive_limit_threshold: 3
+
+# 仓位管理参数
+position_management:
+  # 基础仓位比例
+  base_position_ratio: 0.1
+  # 情绪良好时的仓位放大倍数
+  sentiment_multiplier: 1.5
+  # 板块热度分配比例 (3:2:1)
+  sector_allocation: [0.5, 0.35, 0.15]
+  # 单股票最大仓位比例
+  max_single_stock_ratio: 0.3
+  # 总仓位上限
+  max_total_position: 0.8
+
+# 风险控制参数
+risk_control:
+  # 单日最大亏损比例
+  max_daily_loss: -0.05
+  # 总资金最大回撤比例
+  max_drawdown: -0.15
+  # 单股票连续亏损次数上限
+  max_consecutive_losses: 3
+  # 交易频率限制（每日最大交易次数）
+  max_daily_trades: 5
+
+# 回测参数
+backtest:
+  # 初始资金
+  initial_capital: 1000000
+  # 交易费用（双边）
+  transaction_fee: 0.003
+  # 印花税
+  stamp_tax: 0.001
+  # 滑点
+  slippage: 0.001
+  # 是否启用详细日志
+  verbose_logging: true
+
+# 数据参数
+data:
+  # 数据缓存天数
+  cache_days: 30
+  # 重试次数
+  retry_times: 3
+  # 请求间隔（秒）
+  request_interval: 1

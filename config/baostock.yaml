@@ -1,0 +1,17 @@
+# Baostock数据源配置
+# Baostock完全免费，无需API Token
+
+# 请求配置
+request:
+  timeout: 30      # 超时时间（秒）
+  retry: 3         # 重试次数
+  interval: 0.5    # 请求间隔（秒）
+
+# 数据配置
+data:
+  # 数据缓存天数
+  cache_days: 30
+  # 调整方式：1-后复权，2-前复权，3-不复权
+  adjust_flag: "3"  # 前复权
+  # 频率：d-日线，w-周线，m-月线
+  frequency: "d"
